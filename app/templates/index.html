@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini App Flask + PostgreSQL</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-indigo-50 via-white to-indigo-50 min-h-screen flex flex-col items-center py-10 px-4">
+
+  <!-- Header -->
+  <header class="w-full max-w-4xl text-center mb-10">
+    <h1 class="text-4xl font-extrabold text-indigo-700 mb-3 drop-shadow-md">Mini App Flask + PostgreSQL</h1>
+    <p class="text-gray-600 text-lg">Ajoutez des utilisateurs et consultez la liste en temps réel</p>
+    {% if msg %}
+      <p class="mt-4 {% if '❌' in msg %}text-red-600{% else %}text-green-600{% endif %} font-medium">
+        {{ msg }}
+      </p>
+    {% endif %}
+  </header>
+
+  <!-- Formulaire d'ajout -->
+  <section class="w-full max-w-4xl bg-white shadow-xl rounded-2xl p-8 mb-10">
+    <h2 class="text-2xl font-semibold text-gray-700 mb-6">Ajouter un utilisateur</h2>
+    <form method="post" class="flex flex-col md:flex-row md:items-end md:space-x-6 space-y-4 md:space-y-0">
+      <div class="flex-1">
+        <label for="name" class="block text-gray-700 font-medium mb-2">Nom</label>
+        <input type="text" id="name" name="name" required placeholder="Entrez le nom"
+          class="w-full border border-gray-300 rounded-xl p-3 focus:ring-2 focus:ring-indigo-400 focus:outline-none transition shadow-sm hover:shadow-md">
+      </div>
+
+      <div class="flex-1">
+        <label for="email" class="block text-gray-700 font-medium mb-2">Email</label>
+        <input type="email" id="email" name="email" required placeholder="Entrez l'email"
+          class="w-full border border-gray-300 rounded-xl p-3 focus:ring-2 focus:ring-indigo-400 focus:outline-none transition shadow-sm hover:shadow-md">
+      </div>
+
+      <div>
+        <button type="submit"
+          class="bg-indigo-600 text-white px-6 py-3 rounded-xl font-semibold shadow-lg hover:bg-indigo-700 hover:scale-105 transition transform">
+          Ajouter
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Tableau des utilisateurs -->
+  <section class="w-full max-w-4xl bg-white shadow-xl rounded-2xl p-8 overflow-x-auto">
+    <h2 class="text-2xl font-semibold text-gray-700 mb-6">Utilisateurs enregistrés</h2>
+    <table class="min-w-full border border-gray-200 text-sm text-left rounded-lg overflow-hidden">
+      <thead class="bg-indigo-100 text-gray-700 uppercase text-xs">
+        <tr>
+          <th class="px-6 py-3 border-b">ID</th>
+          <th class="px-6 py-3 border-b">Nom</th>
+          <th class="px-6 py-3 border-b">Email</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for user in users %}
+        <tr class="hover:bg-indigo-50 transition">
+          <td class="px-6 py-3 border-b text-gray-600">{{ user[0] }}</td>
+          <td class="px-6 py-3 border-b text-gray-800 font-medium">{{ user[1] }}</td>
+          <td class="px-6 py-3 border-b text-gray-600">{{ user[2] }}</td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="3" class="px-6 py-6 text-center text-gray-400 italic">Aucun utilisateur enregistré</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Footer -->
+  <footer class="mt-12 text-gray-500 text-sm text-center">
+    © 2025 Mini App Flask + PostgreSQL — Projet étudiant
+  </footer>
+
+</body>
+</html>
+
