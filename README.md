@@ -2,7 +2,7 @@
 
 ## Architecture
 - Frontend: Flask app (formulaire + affichage)
-- Backend: MySQL (mysql:8.0)
+- Backend: postgreSQL (mysql:8.0)
 - Service web: NodePort (30007)
 - Service DB: ClusterIP
 
@@ -17,3 +17,4 @@
    ```bash
    docker login
    ./scripts/deploy.sh
+
